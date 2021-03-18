@@ -15,9 +15,9 @@ cd vmware-horizon-client
 wget https://docs.vmware.com/en/VMware-Horizon-Client-for-Linux/2006/rn/horizon-client-linux-2006-release-notes.html
 wget https://docs.vmware.com/en/VMware-Horizon-Client-for-Linux/2006/horizon-client-linux-installation.pdf
 sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
-sudo dnf install x264-libs
+sudo dnf install chrpath x264-libs desktop-file-utils execstack systemd-rpm-macros zstd # BuildRequires
 ./vmware-horizon-client-mktarball.sh
-fedpkg srpm
+fedpkg --release f33 srpm # change release with new versions of Fedora
 rpmbuild --rebuild vmware-horizon-client-2006.8.0.0.16522670-4.fc35.src.rpm
 ```
 
