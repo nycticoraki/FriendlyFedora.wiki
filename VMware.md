@@ -19,10 +19,9 @@ sudo dnf install chrpath x264-libs desktop-file-utils execstack systemd-rpm-macr
 ./vmware-horizon-client-mktarball.sh
 fedpkg --release f33 srpm # change release with new versions of Fedora
 rpmbuild --rebuild vmware-horizon-client-2006.8.0.0.16522670-4.fc35.src.rpm
+sudo dnf install $HOME/rpmbuild/RPMS/vmware-horizon-client-* --skip-broken # mmr has unmet dependencies, not a problem so far
 ```
 
-Create Repo
-
-Update DNF
+Create Repo (optional)
 
 Launch Application
