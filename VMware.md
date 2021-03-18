@@ -20,3 +20,9 @@ sudo dnf install x264-libs
 fedpkg srpm
 rpmbuild --rebuild vmware-horizon-client-2006.8.0.0.16522670-4.fc35.src.rpm
 ```
+
+Create Repo
+
+Update DNF
+
+Launch Application
