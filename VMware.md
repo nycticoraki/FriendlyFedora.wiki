@@ -7,3 +7,15 @@ https://my.vmware.com/en/web/vmware/downloads/details?downloadGroup=CART21FQ4_CA
 
 Existing Spec: 
 https://github.com/rathann/vmware-horizon-client
+
+Build:
+```
+git clone https://github.com/rathann/vmware-horizon-client.git
+cd vmware-horizon-client
+wget https://docs.vmware.com/en/VMware-Horizon-Client-for-Linux/2006/rn/horizon-client-linux-2006-release-notes.html
+wget https://docs.vmware.com/en/VMware-Horizon-Client-for-Linux/2006/horizon-client-linux-installation.pdf
+sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+sudo dnf install x264-libs
+fedpkg srpm
+rpmbuild --rebuild vmware-horizon-client-2006.8.0.0.16522670-4.fc35.src.rpm
+```
