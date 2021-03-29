@@ -37,11 +37,18 @@ Mike:
      ++ har-validator
      ++ http-signature
      ++ is-typedarray
-
+     ++ isstream
+     ++ json-stringify-safe
+     ++ mime-types
+     ++ oauth-sign
+     ++ performance-now
+     ++ qs
+     ++ safe-buffer
+     ++ tunnel-agent
+     ++ uuid
   ++ request-promise-native
      ++ request-promise-core
      ++ stealthy-require
-     ++ tough-cookie
   ++ saxes
      ++ xmlchars
   ++ symbol-tree
