@@ -15,8 +15,9 @@ Gerry:
 Mike:
 ++ "jsdom": "13.2.0"
   ++ acorn-globals
+     ++ acorn-walk
   ++ cssom
-  ++ cssstyle
+     ++ cssstyle
   ++ data-urls
   ++ decimal.js
   ++ domexception
@@ -26,8 +27,23 @@ Mike:
   ++ nwsapi
   ++ parse5
   ++ request
+     ++ aws-sign 
+     ++ aws4
+     ++ caseless
+     ++ combined-stream
+     ++ extend
+     ++ forever-agent
+     ++ form-data
+     ++ har-validator
+     ++ http-signature
+     ++ is-typedarray
+
   ++ request-promise-native
+     ++ request-promise-core
+     ++ stealthy-require
+     ++ tough-cookie
   ++ saxes
+     ++ xmlchars
   ++ symbol-tree
   ++ tough-cookie
   ++ w3c-hr-time
