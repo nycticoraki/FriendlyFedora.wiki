@@ -59,9 +59,11 @@ Mike:
   ++ w3c-hr-time
     ++ browser-process-hrtime
   ++ w3c-xmlseralizer
+    ++ xml-name-validator
   ++ webidl-conversions
   ++ whatwg-encoding
     ++ iconv-lite
+      ++ safer-buffer
   ++ whatwg-mimetype
   ++ whatwg-url
     ++ lodash
