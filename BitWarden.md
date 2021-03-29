@@ -3,40 +3,36 @@ https://fedora.pkgs.org/33/fedora-aarch64/
 #### Dependencies:
 https://github.com/bitwarden/cli/blob/master/package.json#L76-L93
 
-
-
 #### Working on:
 
 ```
 Gerry:
-big-integer
-zxcvbn
+++ "node-fetch": "2.2.0",
+++ "node-forge": "0.7.6",
 
 Mike:
-jsdom
+++ jsdom
 
 Manny:
-browser-hrtime
-https-proxy-agent
+++ "browser-hrtime": "^1.1.8"
+++ "https-proxy-agent": "5.0.0",
 
 Jaki:
+++ "lunr": "2.3.3",
+++ "tldjs": "2.3.1"
 
 Joe:
+++ "inquirer": "6.2.0",
+++ "lowdb": "1.0.0",
 ```
 
-#### Need to Package:
+#### Packaged (us)
 ```
-"browser-hrtime": "^1.1.8"
-"https-proxy-agent": "5.0.0",
-"inquirer": "6.2.0",
-"lowdb": "1.0.0",
-"node-fetch": "2.2.0",
-"node-forge": "0.7.6",
-"lunr": "2.3.3",
-"tldjs": "2.3.1"
+-- big-integer
+-- zxcvbn
 ```
 
-#### Already Packaged:
+#### Already Packaged (other):
 ```
 "chalk": "2.4.1",
 "commander": "7.0.0",
