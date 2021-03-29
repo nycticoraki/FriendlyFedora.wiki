@@ -35,4 +35,5 @@ Joe:
 
 Already Packaged:
 ```
+"chalk": "2.4.1",
 ```
