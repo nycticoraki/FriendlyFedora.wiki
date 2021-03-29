@@ -10,7 +10,6 @@ https://github.com/bitwarden/cli/blob/master/package.json#L76-L93
 ```
 Gerry:
 big-integer
-papaparse
 zxcvbn
 
 Mike:
@@ -31,7 +30,7 @@ Joe:
 "lowdb": "1.0.0",
 "node-fetch": "2.2.0",
 "node-forge": "0.7.6",
-"open": "7.1.0",
+"lunr": "2.3.3",
 "tldjs": "2.3.1"
 ```
 
@@ -41,6 +40,5 @@ Joe:
 "commander": "7.0.0",
 "papaparse": "4.6.0",
 "form-data": "2.3.2",
-"lunr": "2.3.3",
-"open": "7.1.0",
+"open": "7.1.0"
 ```
