@@ -14,6 +14,30 @@ Gerry:
 
 Mike:
 ++ "jsdom": "13.2.0"
+  ++ acorn-globals
+  ++ cssom
+  ++ cssstyle
+  ++ data-urls
+  ++ decimal.js
+  ++ domexception
+  ++ escodegen
+  ++ html-encoding-sniffer
+  ++ is-potential-custom-element-name
+  ++ nwsapi
+  ++ parse5
+  ++ request
+  ++ request-promise-native
+  ++ saxes
+  ++ symbol-tree
+  ++ tough-cookie
+  ++ w3c-hr-time
+  ++ w3c-xmlseralizer
+  ++ webidl-conversions
+  ++ whatwg-encoding
+  ++ whatwg-mimetype
+  ++ whatwg-url
+  ++ xml-name-validator
+  ++ abab
 
 Manny:
 ++ "browser-hrtime": "^1.1.8"
