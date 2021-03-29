@@ -1,6 +1,7 @@
 Dependencies:
 https://github.com/bitwarden/cli/blob/master/package.json#L76-L93
 All:
+```
 "dependencies": {
         "big-integer": "1.6.36",
         "browser-hrtime": "^1.1.8",
@@ -18,7 +19,7 @@ All:
         "papaparse": "4.6.0",
         "tldjs": "2.3.1",
         "zxcvbn": "4.4.2"
-
+```
 Working on:
 ```
 big-integer
