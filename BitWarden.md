@@ -2,9 +2,11 @@ https://fedora.pkgs.org/33/fedora-aarch64/
 
 #### Dependencies:
 https://github.com/bitwarden/cli/blob/master/package.json#L76-L93
-```
-Working on:
-```
+
+
+
+#### Working on:
+
 ```
 Gerry:
 big-integer
@@ -19,6 +21,7 @@ Manny:
 Jaki:
 
 Joe:
+```
 
 #### Need to Package:
 ```
