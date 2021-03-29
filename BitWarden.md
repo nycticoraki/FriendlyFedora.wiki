@@ -1,6 +1,7 @@
-Dependencies:
+https://fedora.pkgs.org/33/fedora-aarch64/nodejs-nanoseconds-0.1.0-7.fc32.noarch.rpm.html
+#### Dependencies:
 https://github.com/bitwarden/cli/blob/master/package.json#L76-L93
-All:
+#### All:
 ```
 "dependencies": {
         "big-integer": "1.6.36",
