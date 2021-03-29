@@ -28,8 +28,8 @@ Joe:
 
 #### Packaged (us)
 ```
--- big-integer
--- zxcvbn
+-- big-integer (gerry)
+-- zxcvbn (gerry)
 ```
 
 #### Already Packaged (other):
