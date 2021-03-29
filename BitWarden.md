@@ -16,6 +16,8 @@ Mike:
 jsdom
 
 Manny:
+browser-hrtime
+https-proxy-agent
 
 Jaki:
 
