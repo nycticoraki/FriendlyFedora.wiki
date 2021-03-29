@@ -5,6 +5,7 @@ https://github.com/bitwarden/cli/blob/master/package.json#L76-L93
 ```
 Working on:
 ```
+```
 Gerry:
 big-integer
 papaparse
@@ -19,7 +20,8 @@ Jaki:
 
 Joe:
 
-Need to Package:
+#### Need to Package:
+```
 "browser-hrtime": "^1.1.8"
 "https-proxy-agent": "5.0.0",
 "inquirer": "6.2.0",
@@ -30,7 +32,7 @@ Need to Package:
 "tldjs": "2.3.1"
 ```
 
-Already Packaged:
+#### Already Packaged:
 ```
 "chalk": "2.4.1",
 "commander": "7.0.0",
