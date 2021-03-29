@@ -22,8 +22,17 @@ All:
 ```
 Working on:
 ```
+Gerry/Mike:
 big-integer
 papaparse
 zxcvbn
 jsdom
+
+Manny:
+Jaki:
+Joe:
+```
+
+Already Packaged:
+```
 ```
