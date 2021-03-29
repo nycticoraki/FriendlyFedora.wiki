@@ -1,4 +1,5 @@
 https://fedora.pkgs.org/33/fedora-aarch64/
+https://src.fedoraproject.org/rpms/nodejs-packaging/
 
 #### Dependencies:
 https://github.com/bitwarden/cli/blob/master/package.json#L76-L93
