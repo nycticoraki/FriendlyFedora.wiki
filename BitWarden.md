@@ -61,8 +61,12 @@ Mike:
   ++ w3c-xmlseralizer
   ++ webidl-conversions
   ++ whatwg-encoding
+    ++ iconv-lite
   ++ whatwg-mimetype
   ++ whatwg-url
+    ++ lodash
+    ++ tr46
+    ++ webidl-conversions
   ++ xml-name-validator
   ++ abab
 
