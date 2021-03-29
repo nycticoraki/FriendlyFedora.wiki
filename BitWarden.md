@@ -37,4 +37,8 @@ Joe:
 Already Packaged:
 ```
 "chalk": "2.4.1",
+"commander": "7.0.0",
+"form-data": "2.3.2",
+"open": "7.1.0",
+"papaparse": "4.6.0",
 ```
