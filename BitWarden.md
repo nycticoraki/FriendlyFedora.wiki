@@ -7,29 +7,29 @@ https://github.com/bitwarden/cli/blob/master/package.json#L76-L93
 
 ```
 Gerry:
-++ "node-fetch": "2.2.0",
-++ "node-forge": "0.7.6",
+++ "node-fetch": "2.2.0"
+++ "node-forge": "0.7.6"
 
 Mike:
-++ jsdom
+++ "jsdom": "13.2.0"
 
 Manny:
 ++ "browser-hrtime": "^1.1.8"
-++ "https-proxy-agent": "5.0.0",
+++ "https-proxy-agent": "5.0.0"
 
 Jaki:
-++ "lunr": "2.3.3",
+++ "lunr": "2.3.3"
 ++ "tldjs": "2.3.1"
 
 Joe:
-++ "inquirer": "6.2.0",
-++ "lowdb": "1.0.0",
+++ "inquirer": "6.2.0"
+++ "lowdb": "1.0.0"
 ```
 
 #### Packaged (us)
 ```
--- big-integer (gerry)
--- zxcvbn (gerry)
+"big-integer": "1.6.36" (gerry)
+"zxcvbn": "4.4.2" (gerry)
 ```
 
 #### Already Packaged (other):
