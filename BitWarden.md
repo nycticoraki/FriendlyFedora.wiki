@@ -53,7 +53,11 @@ Mike:
      ++ xmlchars
   ++ symbol-tree
   ++ tough-cookie
+    ++ psl
+    ++ punycode
+    ++ universalify
   ++ w3c-hr-time
+    ++ browser-process-hrtime
   ++ w3c-xmlseralizer
   ++ webidl-conversions
   ++ whatwg-encoding
