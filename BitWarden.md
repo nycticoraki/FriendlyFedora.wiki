@@ -1,4 +1,5 @@
 https://fedora.pkgs.org/33/fedora-aarch64/  
+https://docs.fedoraproject.org/en-US/packaging-guidelines/Node.js/#_bundling_script  
 https://src.fedoraproject.org/rpms/nodejs-packaging/
 
 #### Dependencies:
