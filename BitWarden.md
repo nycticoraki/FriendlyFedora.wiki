@@ -54,7 +54,6 @@ Mike:
   ++ symbol-tree
   ++ tough-cookie
     ++ psl
-    ++ punycode
     ++ universalify
   ++ w3c-hr-time
     ++ browser-process-hrtime
@@ -79,6 +78,7 @@ Manny:
 Jaki:
 ++ "lunr": "2.3.3"
 ++ "tldjs": "2.3.1"
+  ++ punycode
 
 Joe:
 ++ "inquirer": "6.2.0"
