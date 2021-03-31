@@ -74,6 +74,8 @@ Mike:
 Manny:
 ++ "browser-hrtime": "^1.1.8"
 ++ "https-proxy-agent": "5.0.0"
+  ++ agent-base
+  ++ debug
 
 Jaki:
 ++ "lunr": "2.3.3"
