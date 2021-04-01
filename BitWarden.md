@@ -94,6 +94,7 @@ Manny:
 ++ "https-proxy-agent": "5.0.0"
   ++ agent-base
   ++ debug
+     ++ms
 
 Jaki:
 ++ "lunr": "2.3.3"
