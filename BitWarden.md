@@ -6,7 +6,19 @@ https://src.fedoraproject.org/rpms/nodejs-packaging/
 https://github.com/bitwarden/cli/blob/master/package.json#L76-L93
 
 #### Steps to Create a Package/Local Repository:
-1. 
+1. git clone <source>
+
+2. cd <source folder>
+.
+.
+.
+3. sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+
+4. sudo dnf install chrpath x264-libs desktop-file-utils execstack systemd-rpm-macros zstd # BuildRequires ./<src_sh>
+
+5. fedpkg --release f33 srpm # change release with new versions of Fedora if applicable
+
+6. rpmbuild --rebuild 
 
 #### Working on:
 
