@@ -5,7 +5,7 @@ https://src.fedoraproject.org/rpms/nodejs-packaging/
 #### Dependencies:
 https://github.com/bitwarden/cli/blob/master/package.json#L76-L93
 
-#### Steps to Create a Package:
+#### Steps to Create a Package/Local Repository:
 1. 
 
 #### Working on:
