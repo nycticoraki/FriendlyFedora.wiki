@@ -9,15 +9,15 @@ https://github.com/bitwarden/cli/blob/master/package.json#L76-L93
 1. nodejs-packaging-bundler @bitwarden/cli #generate tar file
 2. spec file #manual creation
 ```
-%global npm_name tape
+%global npm_name @bitwarden/cli
 
 Name:           nodejs-%{npm_name}
-Version:        5.1.1
+Version:        1.15.1
 Release:        1%{?dist}
-Summary:        Tap-producing test harness for Node.js and browsers
+Summary:        The Bitwarden CLI is a powerful, full-featured command-line interface (CLI) tool to access and manage a Bitwarden vault. The CLI is written with TypeScript and Node.js and can be run on Windows, macOS, and Linux distributions.
 
-License:        MIT and ICS
-URL:            https://github.com/substack/tape
+License:        GPL-3.0
+URL:            https://github.com/bitwarden/cli
 Source0:        http://registry.npmjs.org/%{npm_name}/-/%{npm_name}-%{version}.tgz
 Source1:        %{npm_name}-%{version}-nm-prod.tgz
 Source2:        %{npm_name}-%{version}-nm-dev.tgz
@@ -55,10 +55,10 @@ cp -pr package.json index.js lib/ \
 cp -pr node_modules node_modules_prod \
     %{buildroot}%{nodejs_sitelib}/%{npm_name}
 
-mkdir -p %{buildroot}%{nodejs_sitelib}/tape/bin
-install -p -D -m0755 bin/tape %{buildroot}%{nodejs_sitelib}/tape/bin/tape
+mkdir -p %{buildroot}%{nodejs_sitelib}/bitwarden/bin
+install -p -D -m0755 bin/bitwarden %{buildroot}%{nodejs_sitelib}/bitwarden/bin/bitwarden
 mkdir -p %{buildroot}%{_bindir}
-ln -sf %{nodejs_sitelib}/tape/bin/tape %{buildroot}%{_bindir}/tape
+ln -sf %{nodejs_sitelib}/bitwarden/bin/bitwarden %{buildroot}%{_bindir}/bitwarden
 
 %check
 %{__nodejs} -e 'require("./")'
@@ -79,11 +79,12 @@ popd
 %files
 %doc readme.markdown
 %license LICENSE %{npm_name}-%{version}-bundled-licenses.txt
-%{nodejs_sitelib}/tape
-%{_bindir}/tape
+%{nodejs_sitelib}/bitwarden
+%{_bindir}/bitwarden
 
 
 %changelog
+# Thur 4-1-2021 Friendly Fedora Team init spec
 ```
 3. fedpkg --release rawhide srpm 
 4. rpmbuild --rebuild 
