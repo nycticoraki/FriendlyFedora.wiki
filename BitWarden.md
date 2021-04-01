@@ -6,32 +6,32 @@ https://src.fedoraproject.org/rpms/nodejs-packaging/
 https://github.com/bitwarden/cli/blob/master/package.json#L76-L93
 
 #### Steps to Create a Package/Local Repository:
-1. nodejs-packaging-bundler @bitwarden/cli #generate tar file
-2. spec file #manual creation
+1. nodejs-packaging-bundler @bitwarden/cli 1.15.1 #generate tar file
+OR download from https://registry.npmjs.org/@bitwarden/cli/-/cli-1.15.1.tgz if packaging fails
+2. spec file:
 ```
-%global npm_name @bitwarden/cli
+%global npm_name bitwarden-cli
 
-Name:           nodejs-%{npm_name}
+Name:           %{npm_name}
 Version:        1.15.1
 Release:        1%{?dist}
-Summary:        The Bitwarden CLI is a powerful, full-featured command-line interface (CLI) tool to access and manage a Bitwarden vault. The CLI is written with TypeScript and Node.js and can be run on Windows, macOS, and Linux distributions.
+Summary:        A secure and free password manager for all of your devices
 
-License:        GPL-3.0
-URL:            https://github.com/bitwarden/cli
-Source0:        http://registry.npmjs.org/%{npm_name}/-/%{npm_name}-%{version}.tgz
-Source1:        %{npm_name}-%{version}-nm-prod.tgz
-Source2:        %{npm_name}-%{version}-nm-dev.tgz
-Source3:        %{npm_name}-%{version}-bundled-licenses.txt
+License: 	GPLv3
+URL:		https://bitwarden.com/
+Source0: 	https://registry.npmjs.org/@bitwarden/cli/-/cli-1.15.1.tgz
+Source1:	%{npm_name}-%{version}-nm-prod.tgz
+Source2:	%{npm_name}-%{version}-nm-dev.tgz
+Source3:	%{npm_name}-%{version}-bundled-licenses.txt
 
-BuildArch:      noarch
-ExclusiveArch:  %{nodejs_arches} noarch
+BuildArch:	noarch
+ExclusiveArch:	%{nodejs_arches} noarch
 
-Requires:       nodejs
-BuildRequires:  nodejs-devel
+Requires:	nodejs
+BuildRequires:	nodejs-devel
 
 %description
-%{summary}.
-
+The Bitwarden CLI is a powerful, full-featured command-line interface (CLI) tool to access and manage a Bitwarden vault. The CLI is written with TypeScript and Node.js and can be run on Windows, macOS, and Linux distributions.
 
 %prep
 %setup -q -n package
@@ -42,6 +42,9 @@ mkdir -p node_modules
 pushd node_modules
 ln -s ../node_modules_prod/* .
 ln -s ../node_modules_prod/.bin .
+
+# Fix coffee shebangs
+sed -i s/'#!.*'/'#!\/usr\/bin\/coffee'/ ../node_modules_prod/performance-now/test/scripts/*
 popd
 
 %build
@@ -49,46 +52,31 @@ popd
 
 %install
 mkdir -p %{buildroot}%{nodejs_sitelib}/%{npm_name}
-cp -pr package.json index.js lib/ \
+cp -pr . \
     %{buildroot}%{nodejs_sitelib}/%{npm_name}
 # Copy over bundled nodejs modules
 cp -pr node_modules node_modules_prod \
     %{buildroot}%{nodejs_sitelib}/%{npm_name}
 
-mkdir -p %{buildroot}%{nodejs_sitelib}/bitwarden/bin
-install -p -D -m0755 bin/bitwarden %{buildroot}%{nodejs_sitelib}/bitwarden/bin/bitwarden
+chmod +x %{buildroot}%{nodejs_sitelib}/%{npm_name}/build/bw.js 
+
 mkdir -p %{buildroot}%{_bindir}
-ln -sf %{nodejs_sitelib}/bitwarden/bin/bitwarden %{buildroot}%{_bindir}/bitwarden
+ln -sf %{nodejs_sitelib}/%{npm_name}/build/bw.js %{buildroot}%{_bindir}/bw
 
-%check
-%{__nodejs} -e 'require("./")'
-# Setup bundled dev node_modules for testing
-#   Note: this cannot be in %%prep or the dev node_modules
-#            can get pulled into the regular rpm
-tar xfz %{SOURCE2}
-pushd node_modules
-ln -s ../node_modules_dev/* .
-popd
-pushd node_modules/.bin
-ln -s ../../node_modules_dev/.bin/* .
-popd
-# Run tests
-./node_modules/.bin/tap test/*.js
-
+%check 
+#%{__nodejs} -e 'require("./")'
 
 %files
-%doc readme.markdown
-%license LICENSE %{npm_name}-%{version}-bundled-licenses.txt
-%{nodejs_sitelib}/bitwarden
-%{_bindir}/bitwarden
-
+%doc README.md
+%license LICENSE.txt %{npm_name}-%{version}-bundled-licenses.txt
+%{nodejs_sitelib}/%{npm_name}
+%{_bindir}/bw
 
 %changelog
 # Thur 4-1-2021 Friendly Fedora Team init spec
 ```
-3. fedpkg --release rawhide srpm 
-4. rpmbuild --rebuild 
-
+3. fedpkg --release rawhide local
+or fedpkg --release f33 local
 
 #### Working on:
 
