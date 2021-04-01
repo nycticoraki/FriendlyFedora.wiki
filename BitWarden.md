@@ -6,21 +6,87 @@ https://src.fedoraproject.org/rpms/nodejs-packaging/
 https://github.com/bitwarden/cli/blob/master/package.json#L76-L93
 
 #### Steps to Create a Package/Local Repository:
-1. git clone <src_repo>
+1. nodejs-packaging-bundler @bitwarden/cli #generate tar file
+2. spec file #manual creation
+```
+%global npm_name tape
 
-2. cd <src_repo>  
-.  
-.  
-.  
-3. sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+Name:           nodejs-%{npm_name}
+Version:        5.1.1
+Release:        1%{?dist}
+Summary:        Tap-producing test harness for Node.js and browsers
 
-4. sudo dnf install chrpath x264-libs desktop-file-utils execstack systemd-rpm-macros zstd # BuildRequires ./<src_sh>
+License:        MIT and ICS
+URL:            https://github.com/substack/tape
+Source0:        http://registry.npmjs.org/%{npm_name}/-/%{npm_name}-%{version}.tgz
+Source1:        %{npm_name}-%{version}-nm-prod.tgz
+Source2:        %{npm_name}-%{version}-nm-dev.tgz
+Source3:        %{npm_name}-%{version}-bundled-licenses.txt
 
-5. fedpkg --release f33 srpm # change release with new versions of Fedora if applicable
+BuildArch:      noarch
+ExclusiveArch:  %{nodejs_arches} noarch
 
-6. rpmbuild --rebuild <name_release>.fc35.src.rpm
+Requires:       nodejs
+BuildRequires:  nodejs-devel
 
-7. sudo dnf install $HOME/rpmbuild/RPMS/<src_name>-* --skip-broken # mmr has unmet dependencies, not a problem so far
+%description
+%{summary}.
+
+
+%prep
+%setup -q -n package
+cp %{SOURCE3} .
+# Setup bundled runtime(prod) node modules
+tar xfz %{SOURCE1}
+mkdir -p node_modules
+pushd node_modules
+ln -s ../node_modules_prod/* .
+ln -s ../node_modules_prod/.bin .
+popd
+
+%build
+#nothing to do
+
+%install
+mkdir -p %{buildroot}%{nodejs_sitelib}/%{npm_name}
+cp -pr package.json index.js lib/ \
+    %{buildroot}%{nodejs_sitelib}/%{npm_name}
+# Copy over bundled nodejs modules
+cp -pr node_modules node_modules_prod \
+    %{buildroot}%{nodejs_sitelib}/%{npm_name}
+
+mkdir -p %{buildroot}%{nodejs_sitelib}/tape/bin
+install -p -D -m0755 bin/tape %{buildroot}%{nodejs_sitelib}/tape/bin/tape
+mkdir -p %{buildroot}%{_bindir}
+ln -sf %{nodejs_sitelib}/tape/bin/tape %{buildroot}%{_bindir}/tape
+
+%check
+%{__nodejs} -e 'require("./")'
+# Setup bundled dev node_modules for testing
+#   Note: this cannot be in %%prep or the dev node_modules
+#            can get pulled into the regular rpm
+tar xfz %{SOURCE2}
+pushd node_modules
+ln -s ../node_modules_dev/* .
+popd
+pushd node_modules/.bin
+ln -s ../../node_modules_dev/.bin/* .
+popd
+# Run tests
+./node_modules/.bin/tap test/*.js
+
+
+%files
+%doc readme.markdown
+%license LICENSE %{npm_name}-%{version}-bundled-licenses.txt
+%{nodejs_sitelib}/tape
+%{_bindir}/tape
+
+
+%changelog
+```
+3. fedpkg --release rawhide srpm 
+4. rpmbuild --rebuild 
 
 
 #### Working on:
