@@ -6,9 +6,9 @@ https://src.fedoraproject.org/rpms/nodejs-packaging/
 https://github.com/bitwarden/cli/blob/master/package.json#L76-L93
 
 #### Steps to Create a Package/Local Repository:
-1. git clone <source>
+1. git clone <src_repo>
 
-2. cd <source folder>
+2. cd <src_repo>
 .
 .
 .
