@@ -18,7 +18,10 @@ https://github.com/bitwarden/cli/blob/master/package.json#L76-L93
 
 5. fedpkg --release f33 srpm # change release with new versions of Fedora if applicable
 
-6. rpmbuild --rebuild 
+6. rpmbuild --rebuild <name_release>.fc35.src.rpm
+
+7. sudo dnf install $HOME/rpmbuild/RPMS/<src_name>-* --skip-broken # mmr has unmet dependencies, not a problem so far
+
 
 #### Working on:
 
